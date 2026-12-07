@@ -9,12 +9,11 @@
     "editor.rulers": [
         99
     ],
-    // Exclude build, temp and cache folders
+    // Exclude build and generated folders
     "files.watcherExclude": {
         ".*/**": true,
-        "**/__pycache__/**": true,
         "bazel-*/**": true,
-        ".venv*/**": true,
+        ".venv_docs/**": true,
         "_build/**": true,
     },
     // Markdown Settings
@@ -35,11 +34,12 @@
     "[restructuredtext]": {
         "editor.tabSize": 3,
     },
-    //
-    //
-    // Esbonio 0.x (Current)
-    // see https://github.com/swyddfa/esbonio/blob/0.x/docs/lsp/getting-started.rst
-    // and https://github.com/swyddfa/esbonio/blob/0.x/docs/lsp/editors/vscode/_configuration.rst
+    // Sphinx live preview (Esbonio).
+    // Build the virtual environment once before the first preview:
+    //   bazel run //:ide_support
+    // Reference for the 0.x keys below:
+    // https://github.com/swyddfa/esbonio/blob/0.x/docs/lsp/getting-started.rst
+    // https://github.com/swyddfa/esbonio/blob/0.x/docs/lsp/editors/vscode/_configuration.rst
     "esbonio.server.pythonPath": "${workspaceFolder}/.venv_docs/bin/python",
     "esbonio.sphinx.srcDir": "${workspaceFolder}/docs",
     "esbonio.sphinx.confDir": "${workspaceFolder}/docs",
@@ -50,9 +50,7 @@
     // Enable port forwarding for preview if working on remote workstation
     "remote.autoForwardPorts": true,
     "remote.autoForwardPortsSource": "process",
-    //
-    //
-    // Esbonio 1.x (Preview)
+    // Esbonio 1.x keys (ignored by the 0.x extension)
     "esbonio.sphinx.pythonCommand": [
         ".venv_docs/bin/python"
     ],
