@@ -33,7 +33,6 @@ It provides a **standardized project structure**, ensuring best practices for:
 | `README.md`                         | Short description & build instructions            |
 | `score/`                            | Source files and Unit Tests for the module        |
 | `tests/`                            | Component and Feature Integration Tests (CIT&FIT) |
-| `examples/`                         | Example files used for guidance                   |
 | `docs/`                             | Documentation (Doxygen for C++)                   |
 | `.github/workflows/`                | CI/CD pipelines                                   |
 | `.vscode/`                          | Recommended VS Code settings                      |

@@ -84,18 +84,6 @@ The Components documentation provides detailed documentation for each individual
    :colwidths: 25,35,15,15,15
    :sort: title
 
-Architecture Modeling Example
------------------------------
-
-An example of modeling architecture in Sphinx Needs can be found in
-
-.. toctree::
-   :maxdepth: 1
-
-   examples/index
-
-Please note, that is not a template for architecture documentation, but an example of how to use Sphinx Needs for architecture modeling. The architecture documentation of the components and features of the module should follow the provided templates and guidelines.
-
 
 .. Replace module_name with the module name: labels must be unique across
    all modules, which reference_integration builds into one Sphinx project.

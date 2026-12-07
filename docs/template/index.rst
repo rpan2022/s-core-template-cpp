@@ -76,7 +76,6 @@ Module Folder Structure
     │   |                               #   module SW bill of material [:need:`wp__sw_module_sbom`]
     │   └── verification_report/        # Module verification report,
     │                                   #   module verifications [:need:`wp__verification_module_ver_report`],
-    ├── examples/                       # Usage examples for the module / features
     ├── score/                          # Components of the module
     │   ├── common/                     # Shared implementation code used by multiple components (optional)
     │   │   └── src/                    # Shared source files and include files

@@ -49,10 +49,6 @@ docs(
             "bundle": "//score/component_example:docs",
             "mount_at": "components/component_example",
         },
-        {
-            "bundle": "//examples:docs",
-            "mount_at": "examples",
-        },
     ],
     external_needs = [
         "@score_process_description//:needs_json",

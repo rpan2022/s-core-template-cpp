@@ -81,7 +81,7 @@ Configuration Effects
 Examples
 ========
 
-<Useful examples and tutorials should be provided in the ``examples/`` directory. Link to specific examples here.>
+<Useful examples and tutorials should be provided here. Link to specific examples.>
 
 API Reference
 =============
