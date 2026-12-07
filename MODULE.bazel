@@ -15,15 +15,14 @@ module(name = "score_module_template")
 # NOTE: no rules_python / pip setup here on purpose. The documentation tooling
 # (@score_docs_as_code) brings its own rules_python dependency, Python toolchain
 # and pip hub, so a C++-only module does not need any Python configuration.
+# For the same reason there is no Rust toolchain configuration: the
+# score_toolchains_rust dependency, the Ferrocene extension and the explicit
+# rules_rust pin are gone, and no Rust toolchains are registered. rules_rust is
+# still resolved transitively (score_tooling declares 0.68.1-score) for the
+# tooling targets that load it, which is fine as no Rust target is built here.
 
 # Add GoogleTest dependency
 bazel_dep(name = "googletest", version = "1.17.0.bcr.2", dev_dependency = True)
-
-# Rust rules for Bazel
-# Kept as an explicit pin: the Ferrocene / S-CORE Rust toolchains referenced in
-# score.bazelrc resolve rules_rust transitively, and dropping this pin would
-# silently downgrade them to the version pinned by the S-CORE registry.
-bazel_dep(name = "rules_rust", version = "0.70.0")
 
 # C/C++ rules for Bazel
 bazel_dep(name = "rules_cc", version = "0.2.18")
@@ -92,7 +91,6 @@ bazel_dep(name = "score_bazel_cpp_toolchains", version = "1.0.5", dev_dependency
 
 bazel_dep(name = "score_bazel_platforms", version = "1.3.0")
 
-bazel_dep(name = "score_toolchains_rust", version = "0.10.1", dev_dependency = True)
 bazel_dep(name = "score_rules_imagefs", version = "0.2.1", dev_dependency = True)
 bazel_dep(name = "score_cpp_policies", version = "0.1.3", dev_dependency = True)
 
@@ -166,39 +164,6 @@ use_repo(
     "score_ebclfsa_toolchain",
     "score_gcc_aarch64_toolchain",
     "score_gcc_x86_64_toolchain",
-)
-
-# Rust toolchains.
-
-ferrocene = use_extension(
-    "@score_toolchains_rust//extensions:ferrocene_toolchain_ext.bzl",
-    "ferrocene_toolchain_ext",
-)
-ferrocene.toolchain(
-    name = "ferrocene_aarch64_ebclfsa",
-    coverage_tools_sha256 = "497958e925bc94833ea226d68f6d5ba38bd890f571c73e230141d2923e30dd94",
-    coverage_tools_strip_prefix = "779fbed05ae9e9fe2a04137929d99cc9b3d516fd/x86_64-unknown-linux-gnu",
-    coverage_tools_url = "https://github.com/eclipse-score/ferrocene_toolchain_builder/releases/download/1.0.1/coverage-tools-779fbed05ae9e9fe2a04137929d99cc9b3d516fd-x86_64-unknown-linux-gnu.tar.gz",
-    exec_triple = "x86_64-unknown-linux-gnu",
-    extra_rustc_flags = [
-        "-Clink-arg=-Wl,--no-as-needed",
-        "-Clink-arg=-lstdc++",
-        "-Clink-arg=-static-libstdc++",
-        "-Clink-arg=-static",
-        "-Clink-arg=-lm",
-        "-Clink-arg=-lc",
-    ],
-    sha256 = "b1f1eb1146bf595fe1f4a65d5793b7039b37d2cb6d395d1c3100fa7d0377b6c9",
-    target_compatible_with = [
-        "@platforms//cpu:aarch64",
-        "@platforms//os:linux",
-    ],
-    target_triple = "aarch64-unknown-linux-gnu",
-    url = "https://github.com/eclipse-score/ferrocene_toolchain_builder/releases/download/1.0.1/ferrocene-779fbed05ae9e9fe2a04137929d99cc9b3d516fd-aarch64-unknown-linux-gnu.tar.gz",
-)
-use_repo(
-    ferrocene,
-    "ferrocene_aarch64_ebclfsa",
 )
 
 # QNX image toolchains.
