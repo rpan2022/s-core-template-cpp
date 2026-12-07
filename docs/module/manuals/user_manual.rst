@@ -102,14 +102,14 @@ Integrating with Your Project
 
 1. Add the module to your Bazel workspace:
 
-   .. code-block:: python
+   .. code-block:: starlark
 
       # In your MODULE.bazel
       bazel_dep(name = "score_module_template", version = "1.0")
 
 2. Reference in your build files:
 
-   .. code-block:: python
+   .. code-block:: starlark
 
       cc_library(
           name = "my_target",

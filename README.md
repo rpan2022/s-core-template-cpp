@@ -142,7 +142,7 @@ It provides structured configuration that helps determine behavior such as:
 
 ### 📄 Example Content
 
-```python
+```starlark
 PROJECT_CONFIG = {
     "asil_level": "QM",  # or "ASIL-A", "ASIL-B", etc.
     "source_code": ["cpp"]  # Languages used in the module
