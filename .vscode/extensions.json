@@ -11,11 +11,5 @@
 
         // ErrorLens highlights errors and warnings in your code / docs
         "usernamehw.errorlens",
-
-        // Linting and formatting for Python (LSP via ruff server)
-        "charliermarsh.ruff",
-
-        // BasedPyright for python various type checking improvements and pylance features
-        "detachhead.basedpyright",
     ]
 }

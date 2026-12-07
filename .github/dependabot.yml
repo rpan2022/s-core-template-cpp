@@ -23,17 +23,6 @@ updates:
     commit-message:
       prefix: chore(github-actions)
 
-  - package-ecosystem: pip
-    directory: /
-    schedule:
-      interval: weekly
-    groups:
-      pip:
-        patterns:
-          - "*"
-    commit-message:
-      prefix: chore(pip)
-
   - package-ecosystem: docker
     directories:
       - /.devcontainer
