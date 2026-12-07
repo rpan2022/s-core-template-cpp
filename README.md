@@ -60,6 +60,24 @@ Open the repository inside the container:
   container with this checkout mounted at `/workspaces/<name>` and `-w` pointing
   there.
 
+### Windows hosts
+
+Docker Desktop shares the checkout through a 9p/drvfs mount, so inside the
+container every file looks owned by `root`, and a host checkout made with
+`core.autocrlf=true` arrives with CRLF line endings. Git rejects such a tree as
+*dubious ownership*, which is what makes the `s-core-local` feature abort with
+`Enable pre-commit hooks ... failed with exit code 1`, and it reports every text
+file as modified. The image therefore sets, system-wide and inside the container
+only:
+
+```text
+safe.directory = *        # trust the bind-mounted checkout
+core.autocrlf  = input    # normalise CRLF on commit, leave files untouched
+```
+
+Both are no-ops on a Linux host. They live in the `Dockerfile`, so rebuild the
+container (*Dev Containers: Rebuild Container*) after they change.
+
 `.devcontainer/run-tool <tool>` starts a pinned tool with a three-step fallback:
 inside the container it uses the tool from `PATH` (the version this image ships);
 on the host it prefers a local install unless `--strict` is passed; otherwise it

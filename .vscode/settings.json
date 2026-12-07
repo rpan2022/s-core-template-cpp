@@ -33,7 +33,8 @@
     // RST Settings
     "[restructuredtext]": {
         "editor.tabSize": 3
-    }
+    },
+    "sarif-viewer.connectToGithubCodeScanning": "off"
     // No Sphinx/Esbonio live preview configured on purpose: it needs a Python
     // virtual environment (`bazel run //:ide_support`), which this project does
     // not use. Build the docs with `bazel run //:docs` instead.
