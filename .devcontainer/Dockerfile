@@ -11,5 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# Use Dockerfile to get dependabot version bumps after new image is released
+# The tag must stay in sync with bazel_dep(score_devcontainer, ...) in
+# MODULE.bazel: .devcontainer/run-tool falls back to that module to run tools,
+# so image and Bazel dependency have to be the same version. Bump both together.
 FROM ghcr.io/eclipse-score/devcontainer:v1.15.0
