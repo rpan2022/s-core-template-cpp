@@ -35,7 +35,6 @@ To re-enable one, move it back into `.github/workflows/`:
 git mv .github/workflows.disabled/on-pr.yml .github/workflows/on-pr.yml
 ```
 
-Related files that are still in the repository and were only used by these
+Related file that is still in the repository and was only used by these
 pipelines: `.github/actions/gitlint/action.yml` (composite action used by
-`on-pr.yml`) and `.github/templatesyncignore.txt` (ignore list used by
-`sync-template.yml`).
+`on-pr.yml`).
