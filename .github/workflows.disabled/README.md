@@ -35,6 +35,6 @@ To re-enable one, move it back into `.github/workflows/`:
 git mv .github/workflows.disabled/on-pr.yml .github/workflows/on-pr.yml
 ```
 
-Related file that is still in the repository and was only used by these
-pipelines: `.github/actions/gitlint/action.yml` (composite action used by
-`on-pr.yml`).
+`on-pr.yml` referenced the composite action `.github/actions/gitlint/action.yml`,
+which has been removed as well. Restoring that workflow therefore also needs the
+action back (`git checkout <old-commit> -- .github/actions/gitlint`).
