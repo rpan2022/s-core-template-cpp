@@ -6,9 +6,6 @@
         // Some convenient extensions for editing reStructuredText files
         "lextudio.restructuredtext",
 
-        // Linting and live preview for score docs
-        "swyddfa.esbonio",
-
         // ErrorLens highlights errors and warnings in your code / docs
         "usernamehw.errorlens",
     ]

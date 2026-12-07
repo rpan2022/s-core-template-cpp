@@ -32,37 +32,9 @@
     ],
     // RST Settings
     "[restructuredtext]": {
-        "editor.tabSize": 3,
-    },
-    // Sphinx live preview (Esbonio).
-    // Build the virtual environment once before the first preview:
-    //   bazel run //:ide_support
-    // Reference for the 0.x keys below:
-    // https://github.com/swyddfa/esbonio/blob/0.x/docs/lsp/getting-started.rst
-    // https://github.com/swyddfa/esbonio/blob/0.x/docs/lsp/editors/vscode/_configuration.rst
-    "esbonio.server.pythonPath": "${workspaceFolder}/.venv_docs/bin/python",
-    "esbonio.sphinx.srcDir": "${workspaceFolder}/docs",
-    "esbonio.sphinx.confDir": "${workspaceFolder}/docs",
-    "esbonio.sphinx.buildDir": "${workspaceFolder}/_build",
-    "esbonio.server.logLevel": "info",
-    // Do not auto-install. We'll use the one in the venv.
-    "esbonio.server.installBehavior": "nothing",
-    // Enable port forwarding for preview if working on remote workstation
-    "remote.autoForwardPorts": true,
-    "remote.autoForwardPortsSource": "process",
-    // Esbonio 1.x keys (ignored by the 0.x extension)
-    "esbonio.sphinx.pythonCommand": [
-        ".venv_docs/bin/python"
-    ],
-    "esbonio.sphinx.buildCommand": [
-        "docs",
-        "_build",
-        "-T", // show details in case of errors in extensions
-        "--jobs",
-        "auto",
-        "--conf-dir",
-        "docs"
-    ],
-    // default is "error", which doesn't show anything.
-    "esbonio.logging.level": "warning",
+        "editor.tabSize": 3
+    }
+    // No Sphinx/Esbonio live preview configured on purpose: it needs a Python
+    // virtual environment (`bazel run //:ide_support`), which this project does
+    // not use. Build the docs with `bazel run //:docs` instead.
 }
