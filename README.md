@@ -13,9 +13,9 @@ SPDX-License-Identifier: Apache-2.0
 *******************************************************************************
 -->
 
-# C++ & Rust Bazel Template Repository
+# C++ Bazel Template Repository
 
-This repository serves as a **template** for setting up **C++ and Rust projects** using **Bazel**.
+This repository serves as a **template** for setting up **C++ projects** using **Bazel**.
 It provides a **standardized project structure**, ensuring best practices for:
 
 - **Build configuration** with Bazel.
@@ -34,7 +34,7 @@ It provides a **standardized project structure**, ensuring best practices for:
 | `score/`                            | Source files and Unit Tests for the module        |
 | `tests/`                            | Component and Feature Integration Tests (CIT&FIT) |
 | `examples/`                         | Example files used for guidance                   |
-| `docs/`                             | Documentation (Doxygen for C++ / mdBook for Rust) |
+| `docs/`                             | Documentation (Doxygen for C++)                   |
 | `.github/workflows/`                | CI/CD pipelines                                   |
 | `.vscode/`                          | Recommended VS Code settings                      |
 | `.bazelrc`, `MODULE.bazel`, `BUILD` | Bazel configuration & settings                    |
@@ -111,7 +111,6 @@ bazel test //score/tests/...
 The template integrates **tools and linters** from **centralized repositories** to ensure consistency across projects.
 
 - **C++:** `clang-tidy`, `cppcheck`, `Google Test`
-- **Rust:** `clippy`, `rustfmt`, `Rust Unit Tests`
 - **CI/CD:** GitHub Actions for automated builds and tests
 
 ---
@@ -132,13 +131,13 @@ bazel run //:docs
 
 ## ⚙️ `project_config.bzl`
 
-This file defines project-specific metadata used by Bazel macros, such as `dash_license_checker`.
+This file defines project-specific metadata required by the S-CORE build conventions.
 
 ### 📌 Purpose
 
 It provides structured configuration that helps determine behavior such as:
 
-- Source language type (used to determine license check file format)
+- Source language type declared for the module
 - Safety level or other compliance info (e.g. ASIL level)
 
 ### 📄 Example Content
@@ -146,11 +145,11 @@ It provides structured configuration that helps determine behavior such as:
 ```python
 PROJECT_CONFIG = {
     "asil_level": "QM",  # or "ASIL-A", "ASIL-B", etc.
-    "source_code": ["cpp", "rust"]  # Languages used in the module
+    "source_code": ["cpp"]  # Languages used in the module
 }
 ```
 
 ### 🔧 Use Case
 
-When used with macros like `dash_license_checker`, it allows dynamic selection of file types
- (e.g., `cargo`, `requirements`) based on the languages declared in `source_code`.
+Macros that need language-aware behavior read the languages declared in `source_code`.
+This template is C++ only, so the entry is `["cpp"]`.

@@ -52,7 +52,6 @@ Environment Needs
 Basic needed software environment for the module development and usage:
 
 * **C++**: C++17 or later
-* **Rust**: 1.70 or later (if Rust support is included)
 * **Build System**: Bazel 6.0 or later
 * **Operating Systems**: Linux, QNX
 

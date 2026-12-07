@@ -148,7 +148,7 @@ See `S-CORE user guide for project_config.bzl <https://eclipse-score.github.io/s
 
 The configuration enables conditional build behavior:
 
-* **Language-specific tools**: For C++ code, tools like ``clang-tidy`` are used; for Rust code, ``clippy`` is used
+* **Language-specific tools**: For C++ code, tools like ``clang-tidy`` are used
 * **Safety level**: The ASIL level affects safety-related build settings and validation
 * **Source code languages**: The build system optimizes for the configured languages
 

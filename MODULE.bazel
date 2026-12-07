@@ -45,6 +45,9 @@ use_repo(pip, "module_template_docs_hub_env")
 bazel_dep(name = "googletest", version = "1.17.0.bcr.2", dev_dependency = True)
 
 # Rust rules for Bazel
+# Kept as an explicit pin: the Ferrocene / S-CORE Rust toolchains referenced in
+# score.bazelrc resolve rules_rust transitively, and dropping this pin would
+# silently downgrade them to the version pinned by the S-CORE registry.
 bazel_dep(name = "rules_rust", version = "0.70.0")
 
 # C/C++ rules for Bazel

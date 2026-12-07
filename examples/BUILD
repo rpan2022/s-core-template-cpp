@@ -18,12 +18,3 @@ docs_bundle(
     source_dir = "docs",
     visibility = ["//visibility:public"],
 )
-
-# Needed for Dash tool to check python dependency licenses.
-filegroup(
-    name = "cargo_lock",
-    srcs = [
-        "Cargo.lock",
-    ],
-    visibility = ["//visibility:public"],
-)

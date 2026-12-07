@@ -23,17 +23,6 @@ updates:
     commit-message:
       prefix: chore(github-actions)
 
-  - package-ecosystem: cargo
-    directory: /
-    schedule:
-      interval: weekly
-    groups:
-      cargo:
-        patterns:
-          - "*"
-    commit-message:
-      prefix: chore(cargo)
-
   - package-ecosystem: pip
     directory: /
     schedule:

@@ -15,13 +15,13 @@
 Template Information
 ====================
 
-This information describes the structure, usage and configuration of the Bazel-based C++/Rust module template according to the `SCORE module folder structure <https://eclipse-score.github.io/score/main/contribute/general/folder.html#module-folder-structure>`_ and the `SCORE building blocks concept <https://eclipse-score.github.io/process_description/main/general_concepts/score_building_blocks_concept.html>`_.
+This information describes the structure, usage and configuration of the Bazel-based C++ module template according to the `SCORE module folder structure <https://eclipse-score.github.io/score/main/contribute/general/folder.html#module-folder-structure>`_ and the `SCORE building blocks concept <https://eclipse-score.github.io/process_description/main/general_concepts/score_building_blocks_concept.html>`_.
 
 
 Overview
 --------
 
-This repository provides a standardized setup for projects using **C++** or **Rust** and **Bazel** as a build system.
+This repository provides a standardized setup for projects using **C++** and **Bazel** as a build system.
 It integrates best practices for build, test, CI/CD and documentation.
 It also provides an example for the documentation of an module with all necessary artifacts for safety and security management, verification and release management.
 It also provides an example of modeling architecture in Sphinx Needs in :ref:`definition_architectural_design`.
