@@ -12,20 +12,36 @@
 # *******************************************************************************
 module(name = "score_module_template")
 
-# NOTE: no rules_python / pip setup here on purpose. The documentation tooling
-# (@score_docs_as_code) brings its own rules_python dependency, Python toolchain
-# and pip hub, so a C++-only module does not need any Python configuration.
-# For the same reason there is no Rust toolchain configuration: the
-# score_toolchains_rust dependency, the Ferrocene extension and the explicit
-# rules_rust pin are gone, and no Rust toolchains are registered. rules_rust is
-# still resolved transitively (score_tooling declares 0.68.1-score) for the
-# tooling targets that load it, which is fine as no Rust target is built here.
+# Python is needed only by the documentation tooling (@score_docs_as_code). That
+# module brings its own rules_python dependency, registers the 3.12 and 3.14
+# toolchains and creates the docs_as_code_hub_env pip hub, so no toolchain and no
+# pip hub are declared here. The default python_version still has to be pinned:
+# its hub only ships cp312/cp314 wheels, and without this line rules_python falls
+# back to its own default (3.11), so every docs target fails analysis with
+# "No matching wheel for current configuration's Python version".
+bazel_dep(name = "rules_python", version = "1.9.0", dev_dependency = True)
+
+python = use_extension(
+    "@rules_python//python/extensions:python.bzl",
+    "python",
+    dev_dependency = True,
+)
+python.toolchain(
+    is_default = True,
+    python_version = "3.12",
+)
+
+# NOTE: no Rust toolchain configuration either. The score_toolchains_rust
+# dependency, the Ferrocene extension and the explicit rules_rust pin are gone
+# and no Rust toolchains are registered. rules_rust is still resolved
+# transitively (score_tooling declares 0.68.1-score) for the tooling targets
+# that load it, which is fine as no Rust target is built here.
 
 # Add GoogleTest dependency
 bazel_dep(name = "googletest", version = "1.17.0.bcr.2", dev_dependency = True)
 
 # C/C++ rules for Bazel
-bazel_dep(name = "rules_cc", version = "0.2.18")
+bazel_dep(name = "rules_cc", version = "0.2.25")
 
 # S-CORE Sanitizer Features
 # These features are shared by GCC and Clang. The toolchain adds its own
