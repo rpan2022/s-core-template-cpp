@@ -107,11 +107,14 @@ Step 2: Determine (C): the uncertainty of finding systematic faults based on the
 | - HM: High but Manageable
 | - NM: high and Not Manageable
 |
-| **Complexity measure for programming language: <C++ or RUST>**
+| **Complexity measure for programming language: <C++>**
 
-<select the correct table below (table for C++ is TBD)>
+.. attention::
+    TODO: the complexity measures for C++ are not defined yet. The table below
+    describes the RUST variant and is kept as a reference for the kind of
+    measures that are expected. Replace it with the C++ table once available.
 
-.. list-table:: Determine (C) for RUST
+.. list-table:: Determine (C) for RUST (reference only, TODO: replace with the C++ table)
     :header-rows: 1
 
     * - Id

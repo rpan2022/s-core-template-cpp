@@ -40,7 +40,7 @@ including the detailed design and unit source code. Unit testing and structural 
 addressed separately through the verification activities and report.
 
 The checklist is intended to be language-agnostic. Language-specific guidance should be referenced
-where applicable, for example, in the C++ or Rust documentation.
+where applicable, for example, in the C++ documentation.
 
 Conduct
 -------
@@ -101,7 +101,7 @@ See also :need:`doc_concept__wp_inspections` for further information about revie
      -
    * - IMPL_02_02
      - Have the manual checks required by the applicable coding guidelines been performed, with findings resolved or justified?
-     - Use the checks applicable to the programming language (e.g., C++ <link_to_checks_list>, Rust <link_to_checks_list>).
+     - Use the checks applicable to the programming language (e.g., C++ <link_to_checks_list>).
      -
      -
      -

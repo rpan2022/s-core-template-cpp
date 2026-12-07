@@ -52,7 +52,6 @@ Environment Needs
 Basic needed software environment for the module development and usage:
 
 * **C++**: C++17 or later
-* **Rust**: 1.70 or later (if Rust support is included)
 * **Build System**: Bazel 6.0 or later
 * **Operating Systems**: Linux, QNX
 
@@ -82,7 +81,7 @@ Configuration Effects
 Examples
 ========
 
-<Useful examples and tutorials should be provided in the ``examples/`` directory. Link to specific examples here.>
+<Useful examples and tutorials should be provided here. Link to specific examples.>
 
 API Reference
 =============
@@ -103,14 +102,14 @@ Integrating with Your Project
 
 1. Add the module to your Bazel workspace:
 
-   .. code-block:: python
+   .. code-block:: starlark
 
       # In your MODULE.bazel
       bazel_dep(name = "score_module_template", version = "1.0")
 
 2. Reference in your build files:
 
-   .. code-block:: python
+   .. code-block:: starlark
 
       cc_library(
           name = "my_target",

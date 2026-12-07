@@ -84,18 +84,6 @@ The Components documentation provides detailed documentation for each individual
    :colwidths: 25,35,15,15,15
    :sort: title
 
-Architecture Modeling Example
------------------------------
-
-An example of modeling architecture in Sphinx Needs can be found in
-
-.. toctree::
-   :maxdepth: 1
-
-   examples/index
-
-Please note, that is not a template for architecture documentation, but an example of how to use Sphinx Needs for architecture modeling. The architecture documentation of the components and features of the module should follow the provided templates and guidelines.
-
 
 .. Replace module_name with the module name: labels must be unique across
    all modules, which reference_integration builds into one Sphinx project.
@@ -148,7 +136,7 @@ See `S-CORE user guide for project_config.bzl <https://eclipse-score.github.io/s
 
 The configuration enables conditional build behavior:
 
-* **Language-specific tools**: For C++ code, tools like ``clang-tidy`` are used; for Rust code, ``clippy`` is used
+* **Language-specific tools**: For C++ code, tools like ``clang-tidy`` are used
 * **Safety level**: The ASIL level affects safety-related build settings and validation
 * **Source code languages**: The build system optimizes for the configured languages
 

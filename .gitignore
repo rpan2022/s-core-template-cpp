@@ -49,10 +49,8 @@
 bazel-*
 user.bazelrc
 
-# Ruff
-.ruff_cache
-
 # docs:incremental and docs:ide_support build artifacts
+.venv_docs/
 
 # docs-as-code build artifacts
 # Please don't edit locally; repo_policy_sync keeps this block in sync from score_tools.
@@ -67,10 +65,7 @@ styles/
 # direnv - folder-specific bash configuration
 .envrc
 
-# Python
-.venv
-__pycache__/
-/.coverage
-
 # MacOS
 .DS_Store
+
+.workbuddy

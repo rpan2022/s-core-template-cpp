@@ -64,7 +64,7 @@ Static Architecture
 
 .. note::
    The Architecture can be split into multiple files, it is an high level architecture design
-   which can be shown without actual c++/rust interfaces and data types
+   which can be shown without actual c++ interfaces and data types
    and there will be link to internal architecture till code to get actual api descriptions.
 
 .. note::

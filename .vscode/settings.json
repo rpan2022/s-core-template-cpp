@@ -9,40 +9,17 @@
     "editor.rulers": [
         99
     ],
-    // Exclude build, temp and cache folders
+    // Exclude build and generated folders
     "files.watcherExclude": {
         ".*/**": true,
-        "**/__pycache__/**": true,
         "bazel-*/**": true,
-        ".venv*/**": true,
+        ".venv_docs/**": true,
         "_build/**": true,
-    },
-    // Python Settings
-    // Exclude build, temp and cache folders
-    "python.analysis.exclude": [
-        // Note: this overrides the default setting, so we need to re-exclude defaults like .* and **/__pycache__
-        ".*",
-        "**/__pycache__",
-        "bazel-*",
-        ".venv*",
-        "_build",
-    ],
-    "[python]": {
-        // In python using 80 characters per line is the standard.
-        "editor.rulers": [
-            79
-        ],
-        // Opinionated option for the future:
-        // "editor.formatOnSave": true,
-        "editor.codeActionsOnSave": {
-            "source.sortImports": "explicit"
-        },
-        "editor.defaultFormatter": "charliermarsh.ruff",
     },
     // Markdown Settings
     "[markdown]": {
-        // We mostly write markdown in some combination with python,
-        // so we use the same rulers as python.
+        // Markdown is mostly written next to documentation sources,
+        // so it uses the same rulers as the reStructuredText files.
         "editor.rulers": [
             79,
             99
@@ -55,47 +32,10 @@
     ],
     // RST Settings
     "[restructuredtext]": {
-        "editor.tabSize": 3,
+        "editor.tabSize": 3
     },
-    //
-    //
-    // Esbonio 0.x (Current)
-    // see https://github.com/swyddfa/esbonio/blob/0.x/docs/lsp/getting-started.rst
-    // and https://github.com/swyddfa/esbonio/blob/0.x/docs/lsp/editors/vscode/_configuration.rst
-    "esbonio.server.pythonPath": "${workspaceFolder}/.venv_docs/bin/python",
-    "esbonio.sphinx.srcDir": "${workspaceFolder}/docs",
-    "esbonio.sphinx.confDir": "${workspaceFolder}/docs",
-    "esbonio.sphinx.buildDir": "${workspaceFolder}/_build",
-    "esbonio.server.logLevel": "info",
-    // Do not auto-install. We'll use the one in the venv.
-    "esbonio.server.installBehavior": "nothing",
-    // Enable port forwarding for preview if working on remote workstation
-    "remote.autoForwardPorts": true,
-    "remote.autoForwardPortsSource": "process",
-    //
-    //
-    // Esbonio 1.x (Preview)
-    "esbonio.sphinx.pythonCommand": [
-        ".venv_docs/bin/python"
-    ],
-    "esbonio.sphinx.buildCommand": [
-        "docs",
-        "_build",
-        "-T", // show details in case of errors in extensions
-        "--jobs",
-        "auto",
-        "--conf-dir",
-        "docs"
-    ],
-    // default is "error", which doesn't show anything.
-    "esbonio.logging.level": "warning",
-    "python.testing.pytestArgs": [
-        ".",
-        "--ignore-glob=bazel-*/*",
-        "--ignore-glob=.venv_docs/*",
-        "--ignore-glob=_build/*",
-    ],
-    "python.testing.unittestEnabled": false,
-    "python.testing.pytestEnabled": true,
-    "python.analysis.typeCheckingMode": "off",
+    "sarif-viewer.connectToGithubCodeScanning": "off"
+    // No Sphinx/Esbonio live preview configured on purpose: it needs a Python
+    // virtual environment (`bazel run //:ide_support`), which this project does
+    // not use. Build the docs with `bazel run //:docs` instead.
 }
