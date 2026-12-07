@@ -31,15 +31,15 @@ It provides a **standardized project structure**, ensuring best practices for:
 | File/Folder                         | Description                                       |
 | ----------------------------------- | ------------------------------------------------- |
 | `README.md`                         | Short description & build instructions            |
-| `score/`                            | Source files and Unit Tests for the module        |
-| `tests/`                            | Component and Feature Integration Tests (CIT&FIT) |
+| `score/`                            | Source files, unit and integration tests          |
+| `score/tests/`                      | Feature Integration Tests (FIT)                   |
 | `docs/`                             | Documentation (Doxygen for C++)                   |
-| `.github/workflows/`                | CI/CD pipelines                                   |
+| `.github/workflows.disabled/`        | Disabled CI pipelines (archived, see its README)  |
+| `.devcontainer/`                    | Devcontainer image and the `run-tool` launcher    |
 | `.vscode/`                          | Recommended VS Code settings                      |
 | `.bazelrc`, `MODULE.bazel`, `BUILD` | Bazel configuration & settings                    |
 | `project_config.bzl`                | Project-specific metadata for Bazel macros        |
-| `LICENSE.md`                        | Licensing information                             |
-| `CONTRIBUTION.md`                   | Contribution guidelines                           |
+| `LICENSE`, `LICENSES/`              | Licensing information                             |
 
 ---
 
@@ -110,7 +110,8 @@ bazel test //score/tests/...
 The template integrates **tools and linters** from **centralized repositories** to ensure consistency across projects.
 
 - **C++:** `clang-tidy`, `cppcheck`, `Google Test`
-- **CI/CD:** GitHub Actions for automated builds and tests
+- **CI/CD:** GitHub Actions workflows, currently disabled and archived in
+  `.github/workflows.disabled/`
 
 ---
 
